@@ -14,7 +14,7 @@ Apoi accesează `http://localhost:8000`.
 
 ## Publicare
 
-Workflow-ul `.github/workflows/pages.yml` publică automat site-ul pe GitHub Pages la fiecare push pe `main`. După activarea Pages, adresa site-ului este `https://iulicgrigoras-afk.github.io/music-player/`.
+Workflow-ul `.github/workflows/pages.yml` publică automat site-ul pe GitHub Pages la fiecare push pe `main`. La prima publicare, activează o dată **Settings → Pages → Build and deployment → Source: GitHub Actions**. Integrarea acestei sesiuni nu are permisiunea de a schimba setările Pages ale repository-ului. După activare și deploy, adresa site-ului este `https://iulicgrigoras-afk.github.io/music-player/`.
 
 ## Funcționalități
 
