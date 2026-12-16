@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b0b" />
+    <meta
+      name="description"
+      content="Descoperă muzică, creează playlisturi și ascultă previzualizări audio."
+    />
+    <title>Sonora — muzica ta, în ritmul tău</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Sonora, pagina principală">
+          <span class="brand-mark" aria-hidden="true">♫</span>
+          <span>sonora</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigare principală">
+          <button class="nav-link active" data-view="home">
+            <span class="nav-icon">⌂</span> Acasă
+          </button>
+          <button class="nav-link" data-view="search">
+            <span class="nav-icon">⌕</span> Caută
+          </button>
+          <button class="nav-link" data-view="library">
+            <span class="nav-icon">▤</span> Colecția ta
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="library-heading">
+          <span>PLAYLISTURILE TALE</span>
+          <button id="new-playlist" class="icon-button" aria-label="Creează playlist" title="Creează playlist">＋</button>
+        </div>
+        <div id="playlist-list" class="playlist-list"></div>
+        <div class="sidebar-bottom">
+          <div class="demo-note"><span class="status-dot"></span> Experiență demonstrativă</div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="history-buttons" aria-label="Istoric navigare">
+            <button class="round-button" aria-label="Înapoi" disabled>‹</button>
+            <button class="round-button" aria-label="Înainte" disabled>›</button>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Ce ai chef să asculți?" autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <button id="admin-toggle" class="admin-toggle topbar-admin-toggle" aria-label="Deschide modul administrator" title="Mod administrator">
+            <span aria-hidden="true">⚙</span><span class="admin-label">Admin</span>
+          </button>
+          <button id="profile-button" class="profile-button" aria-label="Profil demo">
+            <span class="avatar">A</span><span class="profile-name">Ascultător</span><span class="chevron">⌄</span>
+          </button>
+        </header>
+
+        <div class="content-scroll">
+          <section class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="live-dot"></span> MUZICA SE SIMTE AICI</span>
+              <h1>Găsește-ți<br />următorul <em>vibe.</em></h1>
+              <p>Descoperă sunete noi, adună piesele preferate și fă-ți playlistul exact pe gustul tău.</p>
+              <button id="explore-button" class="primary-button">Descoperă muzică <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div>
+              <div class="hero-orbit orbit-two"></div>
+              <div class="hero-disc"><div class="disc-center">S</div></div>
+              <div class="hero-spark spark-one">✳</div>
+              <div class="hero-spark spark-two">✦</div>
+              <div class="hero-caption">SOUND<br />OF NOW <span>◉</span></div>
+            </div>
+            <div class="hero-index">01 <span>/</span> 04</div>
+          </section>
+
+          <section class="quick-picks" aria-label="Categorii muzicale">
+            <button class="genre-chip selected" data-genre="Toate">✳ <span>Toate</span></button>
+            <button class="genre-chip" data-genre="Pop">◉ <span>Pop</span></button>
+            <button class="genre-chip" data-genre="Electronic">⌁ <span>Electronic</span></button>
+            <button class="genre-chip" data-genre="Indie">✦ <span>Indie</span></button>
+            <button class="genre-chip" data-genre="Chill">☾ <span>Chill</span></button>
+            <button class="genre-chip" data-genre="Jazz">♬ <span>Jazz</span></button>
+          </section>
+
+          <section class="music-section">
+            <div class="section-heading">
+              <div><span class="section-kicker">ALESE PENTRU TINE</span><h2 id="section-title">Descoperă muzică</h2></div>
+              <button id="see-all" class="text-button">Vezi toate <span>→</span></button>
+            </div>
+            <div id="track-grid" class="track-grid"></div>
+            <div id="empty-state" class="empty-state" hidden>
+              <span>♫</span><h3>N-am găsit nimic aici</h3><p>Încearcă altă căutare sau alege o altă categorie.</p>
+            </div>
+          </section>
+
+          <section class="made-for-you">
+            <div class="section-heading">
+              <div><span class="section-kicker">PENTRU MOMENTUL TĂU</span><h2>Intră în atmosferă</h2></div>
+            </div>
+            <div class="mood-row">
+              <button class="mood-card mood-sunrise" data-mood="Chill"><span>01 / CALM</span><strong>Dimineți<br />mai lente</strong><i>↗</i></button>
+              <button class="mood-card mood-night" data-mood="Electronic"><span>02 / FOCUS</span><strong>În zona<br />ta</strong><i>↗</i></button>
+              <button class="mood-card mood-color" data-mood="Pop"><span>03 / ENERGIE</span><strong>Mai tare,<br />mai sus</strong><i>↗</i></button>
+            </div>
+          </section>
+          <footer class="footer-note">Sonora este un demo. Previzualizările și catalogul sunt exemple; piesele complete necesită licențe.</footer>
+        </div>
+      </main>
+    </div>
+
+    <aside id="admin-panel" class="admin-panel" aria-label="Panou administrator" hidden>
+      <div class="admin-panel-heading">
+        <div><span class="section-kicker">GESTIONEAZĂ CATALOGUL</span><h2>Admin demo</h2></div>
+        <button id="close-admin" class="icon-button" aria-label="Închide panoul">×</button>
+      </div>
+      <p class="admin-warning">Mod local demonstrativ: nu există autentificare sau roluri securizate. Nu folosi pentru administrare publică.</p>
+      <form id="track-form" class="admin-form">
+        <label>Titlul piesei<input name="title" required maxlength="80" placeholder="Ex. Blue Hour" /></label>
+        <label>Interpret<input name="artist" required maxlength="80" placeholder="Ex. Mira Sol" /></label>
+        <label>Gen<input name="genre" required maxlength="30" placeholder="Ex. Indie" /></label>
+        <label>URL previzualizare audio<input name="audio" type="url" required placeholder="https://..." /></label>
+        <label>URL copertă (opțional)<input name="cover" type="url" placeholder="https://..." /></label>
+        <button class="primary-button" type="submit">Adaugă în catalog <span>＋</span></button>
+      </form>
+      <div class="admin-catalog-heading"><strong>Piese în catalog</strong><span id="admin-track-count"></span></div>
+      <div id="admin-track-list" class="admin-track-list"></div>
+    </aside>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer class="player">
+      <div class="now-playing">
+        <div id="player-cover" class="player-cover">♫</div>
+        <div class="now-playing-info"><strong id="player-title">Alege o piesă</strong><span id="player-artist">Sonora</span></div>
+        <button id="like-current" class="player-like" aria-label="Adaugă la favorite">♡</button>
+      </div>
+      <div class="player-controls">
+        <div class="control-buttons">
+          <button id="shuffle-button" class="player-control secondary-control" aria-label="Redare aleatorie">⤨</button>
+          <button id="previous-button" class="player-control" aria-label="Piesa anterioară">|‹</button>
+          <button id="play-button" class="play-button" aria-label="Redă">▶</button>
+          <button id="next-button" class="player-control" aria-label="Piesa următoare">›|</button>
+          <button id="repeat-button" class="player-control secondary-control" aria-label="Repetă">↻</button>
+        </div>
+        <div class="progress-row"><span id="current-time">0:00</span><input id="seek-bar" type="range" min="0" max="100" value="0" aria-label="Poziția redării" /><span id="duration">0:00</span></div>
+      </div>
+      <div class="player-extras"><span aria-hidden="true">♫</span><input id="volume-control" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="Volum" /></div>
+      <audio id="audio-player" preload="none"></audio>
+    </footer>
+    <dialog id="playlist-dialog" class="playlist-dialog">
+      <form method="dialog" id="playlist-form">
+        <button class="dialog-close" value="cancel" aria-label="Închide">×</button>
+        <span class="section-kicker">COLECȚIA TA, REGULILE TALE</span>
+        <h2>Creează un playlist</h2>
+        <p>Dă-i un nume care-ți spune ceva.</p>
+        <input name="name" required maxlength="40" placeholder="Ex. Drumuri de seară" />
+        <button class="primary-button" value="create">Creează playlist <span>↗</span></button>
+      </form>
+    </dialog>
+  </body>
+</html>
